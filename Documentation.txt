@@ -1,0 +1,65 @@
+============================================================
+      ADVANCED WEB VULNERABILITY SCANNER CLI
+============================================================
+
+Description:
+------------
+The Advanced Web Vulnerability Scanner CLI is a powerful, Python-based tool designed to perform comprehensive security assessments on web applications. It systematically crawls web applications to identify potential vulnerabilities, making it an essential utility for security professionals, penetration testers, and developers who need to secure their web infrastructure.
+
+Features:
+---------
+1. Website Crawling: Navigates through internal links up to a specified depth to discover potential attack surfaces.
+2. Security Headers Check: Analyzes HTTP headers to ensure essential security headers (like Content-Security-Policy, Strict-Transport-Security, etc.) are present.
+3. Sensitive File Exposure: Scans for common exposed sensitive files and directories (e.g., .env, .git/config, backup files).
+4. Cross-Site Scripting (XSS): Automatically injects diverse XSS payloads into forms to detect reflective vulnerabilities.
+5. SQL Injection (SQLi): Tests URL parameters and form inputs for SQL Injection using advanced error-based and union-based payloads.
+6. Open Redirect Detection: Identifies potential open redirects in URL query parameters.
+7. SSL Verification Bypass: Bypasses SSL certificate verification for scanning targets with invalid or self-signed certificates.
+8. Interactive Mode: Prompts users for another scan after completion, improving workflow efficiency without needing to restart the tool.
+
+Prerequisites:
+--------------
+- Python 3.x
+- Required Python packages:
+  - requests
+  - beautifulsoup4
+  - colorama
+  - urllib3
+
+Installation:
+-------------
+Install the required dependencies using pip:
+  pip install -r requirements.txt
+
+Or install them manually:
+  pip install requests beautifulsoup4 colorama
+
+Usage:
+------
+You can start the tool in interactive mode or provide arguments directly.
+
+1. Interactive Mode:
+   Run the script without arguments, and it will prompt you for the target URL.
+   Command: python scanner.py
+
+2. Command-Line Arguments:
+   Run the script with the -u (URL) and -d (depth) arguments.
+   Command: python scanner.py -u http://example.com -d 2
+
+   Options:
+     -u, --url    Target URL to scan (e.g., http://example.com)
+     -d, --depth  Crawling depth (default: 2)
+
+Workflow:
+---------
+After a scan finishes, a detailed Advanced Scan Summary Report is displayed in the terminal. The tool will then print out a credits message and prompt:
+"[?] Do you want to run another task or close? (Press Enter to run another task, Ctrl+C to close)"
+This allows you to scan multiple targets back-to-back without restarting the application.
+
+Disclaimer:
+-----------
+This tool is for educational and authorized testing purposes only. Ensure you have explicit permission to scan any target before running this tool. The creator is not responsible for any misuse or damage caused by this program.
+
+============================================================
+Created By Mr.Jabasan Junaid -The Security Practitioner...
+============================================================
